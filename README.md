@@ -112,6 +112,55 @@ button.sel{background:var(--acc);color:#001018;border-color:var(--acc);font-weig
 @keyframes fall{to{transform:translateY(110vh) rotate(720deg);opacity:.9}}
 .trophy{font-size:64px;animation:bounce 1s infinite}
 @keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+
+/* ===== VICTOIRE ===== */
+.victory{position:fixed;inset:0;z-index:200;overflow:auto;background:radial-gradient(ellipse at 50% 35%,#1b1740 0,#0a0820 45%,#02030a 100%);animation:vfade .8s ease-out both;color:#fff}
+@keyframes vfade{from{opacity:0}to{opacity:1}}
+.victory .rays{position:fixed;left:50%;top:34%;width:240vmax;height:240vmax;margin:-120vmax 0 0 -120vmax;background:repeating-conic-gradient(from 0deg,rgba(255,214,102,.20) 0 6deg,transparent 6deg 15deg);-webkit-mask-image:radial-gradient(circle,#000 0,transparent 38%);mask-image:radial-gradient(circle,#000 0,transparent 38%);animation:spin 40s linear infinite,raysIn 2s ease-out both;pointer-events:none}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes raysIn{from{opacity:0}to{opacity:1}}
+.victory .vig{position:fixed;inset:0;background:radial-gradient(circle at 50% 40%,transparent 35%,rgba(0,0,0,.7));pointer-events:none}
+.victory canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+.victory .bar-t,.victory .bar-b{position:fixed;left:0;right:0;height:7vh;background:#000;z-index:3;animation:bars 1s ease-out both;pointer-events:none}
+.victory .bar-t{top:0}.victory .bar-b{bottom:0;animation-name:barsb}
+@keyframes bars{from{transform:translateY(-100%)}to{transform:translateY(0)}}
+@keyframes barsb{from{transform:translateY(100%)}to{transform:translateY(0)}}
+.vwrap{position:relative;z-index:2;min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:9vh 16px 11vh}
+.vtrophy{position:relative;font-size:clamp(70px,16vw,128px);line-height:1;animation:drop 1.1s cubic-bezier(.3,1.5,.5,1) .7s both,tpulse 2.4s ease-in-out 2s infinite;filter:drop-shadow(0 0 28px rgba(255,200,60,.9)) drop-shadow(0 12px 14px rgba(0,0,0,.6))}
+.vtrophy::before{content:"";position:absolute;left:50%;top:50%;width:150%;height:150%;transform:translate(-50%,-50%);background:radial-gradient(circle,rgba(255,220,120,.55),transparent 65%);z-index:-1;animation:tpulse 2.4s ease-in-out infinite}
+@keyframes drop{0%{opacity:0;transform:translateY(-70vh) scale(.5) rotate(-25deg)}60%{opacity:1}100%{opacity:1;transform:none}}
+@keyframes tpulse{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
+.vtag{margin-top:6px;font-size:clamp(12px,3.2vw,18px);letter-spacing:.7em;padding-left:.7em;color:#ffe9a8;font-weight:700;animation:tagin 1s ease-out 1.5s both}
+@keyframes tagin{from{opacity:0;letter-spacing:1.4em}to{opacity:1;letter-spacing:.7em}}
+.vname{margin:8px 0 4px;font-size:clamp(34px,10vw,84px);font-weight:900;letter-spacing:.04em;line-height:1.05;max-width:100%;word-break:break-word}
+.vname span{display:inline-block;background:linear-gradient(180deg,#fffbe0 0,#ffd54f 45%,#c98a00 62%,#ffe58a 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 3px 0 rgba(90,50,0,.65)) drop-shadow(0 0 18px rgba(255,190,50,.55));animation:letter .8s cubic-bezier(.2,1.4,.4,1) calc(1.9s + var(--i)*.07s) both}
+.vname .sp{width:.3em}
+@keyframes letter{from{opacity:0;transform:translateY(60px) scale(.3) rotateX(90deg);filter:blur(12px)}to{opacity:1;transform:none;filter:drop-shadow(0 3px 0 rgba(90,50,0,.65)) drop-shadow(0 0 18px rgba(255,190,50,.55))}}
+.vsub{color:#cfd6ee;font-size:clamp(13px,3.4vw,17px);animation:tagin2 1s ease-out 3s both}
+@keyframes tagin2{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.podium{display:flex;align-items:flex-end;justify-content:center;gap:clamp(6px,2vw,16px);margin-top:26px}
+.pcol{display:flex;flex-direction:column;align-items:center;justify-content:flex-end}
+.pp{--fs:15px;font-size:var(--fs);display:flex;flex-direction:column;align-items:center;margin-bottom:6px;opacity:0;animation:ppin .7s cubic-bezier(.3,1.6,.5,1) calc(3.4s + var(--d)) both}
+.pp svg{width:3.6em;height:5em;filter:drop-shadow(0 .3em .4em rgba(0,0,0,.6))}
+.pp .pname{font-size:.8em;max-width:8em}
+.pp.w{--fs:19px}
+.pp.w .bob{animation:bob 1s ease-in-out infinite}
+.pp.w::before{content:"👑";font-size:1.6em;margin-bottom:-.2em;animation:crown 2.4s ease-in-out infinite;filter:drop-shadow(0 0 10px gold)}
+@keyframes crown{0%,100%{transform:translateY(0) rotate(-6deg)}50%{transform:translateY(-6px) rotate(6deg)}}
+@keyframes ppin{from{opacity:0;transform:translateY(-120px) scale(.5)}to{opacity:1;transform:none}}
+.blk{width:clamp(74px,21vw,128px);height:calc(var(--h)*1px);border-radius:10px 10px 0 0;display:flex;align-items:flex-start;justify-content:center;padding-top:8px;font-size:clamp(22px,6vw,34px);font-weight:900;color:rgba(0,0,0,.55);transform-origin:bottom;animation:rise .8s cubic-bezier(.2,1,.3,1) calc(2.9s + var(--d)) both;box-shadow:inset 0 3px 0 rgba(255,255,255,.55),0 10px 30px rgba(0,0,0,.5)}
+.blk small{display:block;font-size:11px;font-weight:700;letter-spacing:1px;margin-top:4px}
+.blk.r1{background:linear-gradient(180deg,#ffe98a,#e0a800)}
+.blk.r2{background:linear-gradient(180deg,#f3f5fa,#9aa3b5)}
+.blk.r3{background:linear-gradient(180deg,#f0b27a,#a8672d)}
+.blk.r4{background:linear-gradient(180deg,#7f8aa3,#3d465a)}
+@keyframes rise{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+.vbtns{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:28px;animation:tagin2 1s ease-out 5s both}
+.vbtns button{width:auto;margin:0;padding:13px 26px}
+.vbtns .ghost{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.3)}
+.vmute{position:fixed;top:calc(7vh + 10px);right:14px;z-index:5;padding:8px 12px;font-size:16px;border-radius:50%;background:rgba(0,0,0,.5)}
+@media (max-height:820px){.vwrap{padding-top:8vh}.podium{margin-top:14px}.vbtns{margin-top:16px}.blk{height:calc(var(--h)*.7px)}}
+@media (prefers-reduced-motion:reduce){.victory .rays{animation:none;opacity:1}}
 </style>
 </head>
 <body>
@@ -141,6 +190,7 @@ button.sel{background:var(--acc);color:#001018;border-color:var(--acc);font-weig
   </div>
 </div>
 
+<div id="victory" class="victory hidden"></div>
 <div id="modal" class="modal hidden"><div class="box" id="box"></div></div>
 
 <script>
@@ -169,20 +219,72 @@ const QUESTIONS = {
   armee:   { 1: [], 2: [], 3: [] },
   gendarm: {
     1: [
+      // TTMC Gendarmerie mobile
       {q:"Combien y a-t-il d'escadrons dans la gendarmerie mobile ?",
-       answer:"109", alt:["109 escadrons"]}
+       answer:"109", alt:["109 escadrons"]},
+      // TTMC Missions de la Gendarmerie
+      {q:"Quelles sont les grandes missions de la Gendarmerie nationale ?",
+       answer:"Sécurité intérieure et missions militaires",
+       alt:["Police administrative, police judiciaire et missions militaires","Sécurité intérieure et défense","Missions de sécurité intérieure et missions militaires","Police judiciaire, police administrative, missions militaires"]}, // À VÉRIFIER avec ton cours
+      // TTMC Histoire
+      {q:"À quelle date a été créée la Gendarmerie nationale ?",
+       answer:"1791", alt:["16 février 1791","Le 16 février 1791","En 1791"]},
+      // TTMC Garde républicaine
+      {q:"À quelle grande force appartient la Garde républicaine ?",
+       answer:"La Gendarmerie nationale", alt:["Gendarmerie nationale","Gendarmerie","À la Gendarmerie nationale"]},
+      // TTMC Sécurité routière
+      {q:"Quelle unité est chargée de réaliser des contrôles routiers sur les grands axes ?",
+       answer:"L'EDSR", alt:["EDSR","Escadron départemental de sécurité routière","Les escadrons départementaux de sécurité routière","Escadron de sécurité routière"]}, // À VÉRIFIER avec ton cours
+      // TTMC Unités d'élite
+      {q:"Que veut dire l'acronyme GIGN ?",
+       answer:"Groupe d'intervention de la Gendarmerie nationale", alt:["Groupement d'intervention de la Gendarmerie nationale"]}
     ],
     2: [
       {q:"Où est stationnée la gendarmerie mobile ?",
-       answer:"En caserne", alt:["Casernes","Encasernée","Encasernement","En garnison","Dans des casernes"]}
+       answer:"En caserne", alt:["Casernes","Encasernée","Encasernement","En garnison","Dans des casernes"]},
+      {q:"Quelles sont les missions de sécurité intérieure de la Gendarmerie nationale ?",
+       answer:"Police administrative et police judiciaire",
+       alt:["Police judiciaire et police administrative","Missions de police administrative et de police judiciaire","Prévention, maintien de l'ordre et police judiciaire"]}, // À VÉRIFIER avec ton cours
+      {q:"Quel est le nom de l'ancienne Gendarmerie ?",
+       answer:"La maréchaussée", alt:["Maréchaussée","La marechaussee"]},
+      {q:"Quels sont les régiments de la Garde républicaine (et leur nombre) ?",
+       answer:"2 régiments : le régiment de cavalerie et le régiment d'infanterie",
+       alt:["2 régiments : cavalerie et infanterie","Deux régiments : infanterie et cavalerie","Régiment de cavalerie et régiment d'infanterie","Le régiment de cavalerie et le 1er régiment d'infanterie"]}, // À VÉRIFIER avec ton cours
+      {q:"Quel est le rôle de l'EDSR ?",
+       answer:"Prévenir et contrôler la sécurité routière",
+       alt:["Sécurité routière","Faire respecter la sécurité routière","Prévention et contrôle sur les routes","Lutte contre l'insécurité routière","Escadron départemental de sécurité routière : prévention, contrôle et répression"]} // À VÉRIFIER avec ton cours
     ],
     3: [
       {q:"Quelle est la composition et la chaîne de commandement d'un escadron de gendarmerie mobile ?",
        answer:"1 peloton de soutien et 4 pelotons opérationnels, sous les ordres du commandant d'escadron, rattaché à un groupement puis à la région de gendarmerie",
-       alt:["1 peloton de soutien et 4 pelotons opérationnels","4 pelotons opérationnels et 1 peloton de soutien","Commandant d'escadron, groupement de gendarmerie mobile, région de gendarmerie"]}
+       alt:["1 peloton de soutien et 4 pelotons opérationnels","4 pelotons opérationnels et 1 peloton de soutien","Commandant d'escadron, groupement de gendarmerie mobile, région de gendarmerie"]},
+      {q:"Quelle était la couleur prédominante de l'uniforme de la maréchaussée ?",
+       answer:"Bleu", alt:["Le bleu","Bleu foncé","Bleu de roi"]},
+      {q:"Pour qui la Garde républicaine accomplit-elle ses missions ?",
+       answer:"Les plus hautes autorités de l'État",
+       alt:["Les hautes autorités de l'État","Le Président de la République et les plus hautes autorités de l'État","Président de la République, Premier ministre, Assemblée nationale et Sénat","Les institutions de la République"]},
+      {q:"Quelles sont les principales missions de la gendarmerie en matière de sécurité routière ?",
+       answer:"Prévention, contrôle et répression des infractions, et intervention sur les accidents",
+       alt:["Prévention, contrôle et répression","Prévention, contrôle, répression","Prévenir, contrôler et sanctionner","Prévention, contrôle, répression et gestion des accidents"]} // À VÉRIFIER avec ton cours
     ]
   },
-  prive:   { 1: [], 2: [], 3: [] }
+  prive:   {
+    1: [
+      // TTMC CNAPS
+      {q:"Que veut dire l'acronyme CNAPS ?",
+       answer:"Conseil national des activités privées de sécurité",
+       alt:["Le Conseil national des activités privées de sécurité"]}
+    ],
+    2: [
+      {q:"Le CNAPS a-t-il un directeur ou un gérant ?",
+       answer:"Un directeur", alt:["Directeur","Il a un directeur","Le CNAPS a un directeur"]}
+    ],
+    3: [
+      {q:"Quelles sont les missions du CNAPS ?",
+       answer:"Police administrative, discipline, conseil et assistance à la profession",
+       alt:["Police administrative, discipline et conseil","Police administrative, disciplinaire, conseil et assistance","Autoriser, contrôler et sanctionner","Délivrer les autorisations, contrôler et sanctionner","Autorisation, contrôle, discipline, conseil"]}
+    ]
+  }
 };
 
 const used = new Set();
@@ -449,30 +551,130 @@ async function movePlayer(pi,to){
 }
 
 /* ============ VICTOIRE ============ */
-function confetti(){
-  const cols=['#ffd54f','#ff5252','#4fc3f7','#69f0ae','#f48fb1','#b39ddb','#ffab40'];
-  for(let i=0;i<110;i++){
-    const c=document.createElement('div'); c.className='confetti';
-    c.style.left=Math.random()*100+'vw'; c.style.background=cols[i%cols.length];
-    c.style.animationDuration=(2.4+Math.random()*2.6)+'s'; c.style.animationDelay=(Math.random()*1.2)+'s';
-    c.style.transform=`rotate(${Math.random()*360}deg)`;
-    document.body.appendChild(c); setTimeout(()=>c.remove(),7000);
+const VFX={raf:0,parts:[],rockets:[],confetti:[],timers:[],t0:0,on:false,mute:false,actx:null};
+function vtone(freq,start,dur,type='triangle',vol=.16){
+  const c=VFX.actx, o=c.createOscillator(), g=c.createGain();
+  o.type=type; o.frequency.value=freq; o.connect(g); g.connect(c.destination);
+  const t=c.currentTime+start;
+  g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(vol,t+.02);
+  g.gain.exponentialRampToValueAtTime(.0001,t+dur); o.start(t); o.stop(t+dur+.05);
+}
+function fanfare(){
+  if(VFX.mute)return;
+  try{
+    VFX.actx=VFX.actx||new (window.AudioContext||window.webkitAudioContext)();
+    if(VFX.actx.state==='suspended')VFX.actx.resume();
+    [[523.25,0,.2],[659.25,.2,.2],[783.99,.4,.2],[1046.5,.6,.55],[783.99,1.2,.16],[1046.5,1.38,1.3]]
+      .forEach(([f,t,d])=>{vtone(f,t,d,'triangle',.18);vtone(f/2,t,d,'sine',.12)});
+    [1318.5,1568,2093].forEach((f,i)=>vtone(f,1.38,1.4,'sine',.07-i*.01));
+    VFX.timers.push(setTimeout(()=>{ if(VFX.on) vtone(130.8,0,1.6,'sine',.18) },1380));
+  }catch(e){}
+}
+function boom(){
+  if(VFX.mute||!VFX.actx)return;
+  try{
+    const c=VFX.actx, n=c.sampleRate*.35, buf=c.createBuffer(1,n,c.sampleRate), d=buf.getChannelData(0);
+    for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/n,3);
+    const src=c.createBufferSource(); src.buffer=buf;
+    const f=c.createBiquadFilter(); f.type='lowpass'; f.frequency.value=500+Math.random()*500;
+    const g=c.createGain(); g.gain.value=.22;
+    src.connect(f); f.connect(g); g.connect(c.destination); src.start();
+  }catch(e){}
+}
+function fxResize(cv){const r=window.devicePixelRatio||1; cv.width=innerWidth*r; cv.height=innerHeight*r; cv.getContext('2d').setTransform(r,0,0,r,0,0)}
+function launchRocket(){
+  const W=innerWidth,H=innerHeight;
+  VFX.rockets.push({x:W*(.12+Math.random()*.76),y:H,vx:(Math.random()-.5)*1.2,vy:-(H*.016+Math.random()*3.2),hue:Math.floor(Math.random()*360),trail:[]});
+}
+function explode(x,y,hue){
+  boom();
+  const n=90+Math.floor(Math.random()*50), kind=Math.random();
+  for(let i=0;i<n;i++){
+    const a=Math.PI*2*i/n+Math.random()*.1;
+    const sp=kind<.4 ? 4.2+Math.random()*.6 : 1.2+Math.random()*5; // anneau ou gerbe
+    VFX.parts.push({x,y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,life:1,decay:.009+Math.random()*.012,
+      hue:hue+(Math.random()*40-20),size:1.6+Math.random()*1.8,sparkle:Math.random()<.3});
   }
 }
+function spawnConfetti(n){
+  const cols=['#ffd54f','#ff5252','#4fc3f7','#69f0ae','#f48fb1','#b39ddb','#ffab40','#fff'];
+  for(let i=0;i<n;i++)VFX.confetti.push({x:Math.random()*innerWidth,y:-20-Math.random()*200,vx:(Math.random()-.5)*2,vy:2+Math.random()*3,
+    w:6+Math.random()*7,h:10+Math.random()*9,r:Math.random()*6,vr:(Math.random()-.5)*.3,sw:Math.random()*6,c:cols[i%cols.length]});
+}
+function fxLoop(){
+  if(!VFX.on)return;
+  const cv=document.getElementById('fx'); if(!cv)return;
+  const ctx=cv.getContext('2d'), H=innerHeight;
+  ctx.globalCompositeOperation='destination-out'; ctx.fillStyle='rgba(0,0,0,.2)'; ctx.fillRect(0,0,innerWidth,H);
+  ctx.globalCompositeOperation='lighter';
+  VFX.rockets=VFX.rockets.filter(r=>{
+    r.x+=r.vx; r.y+=r.vy; r.vy+=.045; r.trail.push([r.x,r.y]); if(r.trail.length>8)r.trail.shift();
+    ctx.strokeStyle=`hsla(${r.hue},100%,75%,.9)`; ctx.lineWidth=2.2; ctx.beginPath();
+    r.trail.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1])); ctx.stroke();
+    if(r.vy>-1.3||r.y<H*.18){explode(r.x,r.y,r.hue);return false} return true;
+  });
+  VFX.parts=VFX.parts.filter(p=>{
+    p.x+=p.vx; p.y+=p.vy; p.vy+=.045; p.vx*=.985; p.vy*=.985; p.life-=p.decay;
+    if(p.life<=0)return false;
+    const a=p.sparkle&&Math.random()<.4?1:p.life;
+    ctx.fillStyle=`hsla(${p.hue},100%,${60+p.life*20}%,${a})`;
+    ctx.beginPath(); ctx.arc(p.x,p.y,p.size*(.6+p.life*.6),0,6.283); ctx.fill(); return true;
+  });
+  const c2=document.getElementById('fx2').getContext('2d'); c2.clearRect(0,0,innerWidth,H);
+  VFX.confetti=VFX.confetti.filter(c=>{
+    c.y+=c.vy; c.x+=c.vx+Math.sin((c.y+c.sw*40)/45)*1.2; c.r+=c.vr;
+    if(c.y>H+30)return false;
+    c2.save(); c2.translate(c.x,c.y); c2.rotate(c.r); c2.scale(1,Math.cos(c.r*2.2));
+    c2.fillStyle=c.c; c2.fillRect(-c.w/2,-c.h/2,c.w,c.h); c2.restore(); return true;
+  });
+  VFX.raf=requestAnimationFrame(fxLoop);
+}
+function stopVictory(){
+  VFX.on=false; cancelAnimationFrame(VFX.raf);
+  VFX.timers.forEach(t=>{clearTimeout(t);clearInterval(t)}); VFX.timers=[];
+  VFX.parts=[];VFX.rockets=[];VFX.confetti=[];
+  $('victory').classList.add('hidden'); $('victory').innerHTML='';
+}
+function toggleMute(){VFX.mute=!VFX.mute; $('vm').textContent=VFX.mute?'🔇':'🔊'}
 function win(pi){
   const w=players[pi];
-  confetti();
-  const ranking=[...players].sort((a,b)=>b.pos-a.pos||b.good-a.good);
-  setTimeout(()=>{
-    show(`<div style="text-align:center">
-      <div class="trophy">🏆</div>
-      <h2 style="margin:8px 0;color:${w.color};font-size:26px">${esc(w.name)} remporte la partie !</h2>
-      <p style="color:var(--mut);margin-bottom:14px">Arrivé(e) le premier à la case 25 🏁</p>
-      ${ranking.map((p,i)=>`<p style="color:${p.color};margin:5px 0">${i===0?'🥇':i===1?'🥈':i===2?'🥉':'4️⃣'} ${esc(p.name)} — case ${p.pos}/${LAST} · ${p.good} bonne${p.good>1?'s':''} réponse${p.good>1?'s':''}</p>`).join('')}
-      <button class="primary" onclick="location.reload()">REJOUER</button>
-      <button style="margin-top:10px;width:100%" onclick="hide()">Voir le plateau</button>
-    </div>`);
-  },700);
+  const ranking=[...players].sort((a,b)=>(b.pos-a.pos)||(b.good-a.good));
+  // ordre d'affichage du podium : 2e, 1er, 3e, 4e
+  const order={1:[0],2:[1,0],3:[1,0,2],4:[1,0,2,3]}[ranking.length].map(i=>ranking[i]);
+  const heights=[150,108,80,58], delays=['.5s','.25s','0s','.75s'];
+  const letters=[...w.name].map((ch,i)=>ch===' '?`<span class="sp" style="--i:${i}">&nbsp;</span>`:`<span style="--i:${i}">${esc(ch)}</span>`).join('');
+  const cols=order.map(p=>{
+    const r=ranking.indexOf(p), win=r===0;
+    return `<div class="pcol">
+      <div class="pp ${win?'w':''}" style="--c:${p.color};--d:${win?'1.1s':(r===1?'.6s':'.3s')}"><div class="bob"><div class="pname">${esc(p.name)}</div>${pawnSVG()}</div></div>
+      <div class="blk r${r+1}" style="--h:${heights[r]};--d:${win?'.5s':(r===1?'.25s':'0s')}">${r+1}<small>CASE ${p.pos}</small></div>
+    </div>`}).join('');
+  const v=$('victory');
+  v.innerHTML=`<div class="rays"></div><canvas id="fx"></canvas><canvas id="fx2"></canvas><div class="vig"></div><div class="bar-t"></div><div class="bar-b"></div>
+    <button class="vmute" id="vm" onclick="toggleMute()" title="Son">${VFX.mute?'🔇':'🔊'}</button>
+    <div class="vwrap">
+      <div class="vtrophy">🏆</div>
+      <div class="vtag">VAINQUEUR</div>
+      <div class="vname" style="--c:${w.color}">${letters}</div>
+      <div class="vsub">Premier arrivé à la case 25 · ${w.good} bonne${w.good>1?'s':''} réponse${w.good>1?'s':''}</div>
+      <div class="podium">${cols}</div>
+      <div class="vbtns">
+        <button class="primary" onclick="location.reload()">REJOUER</button>
+        <button class="ghost" onclick="stopVictory()">Voir le plateau</button>
+      </div>
+    </div>`;
+  v.classList.remove('hidden'); v.scrollTop=0;
+  fxResize($('fx')); fxResize($('fx2'));
+  VFX.on=true; VFX.t0=performance.now();
+  fanfare();
+  const calm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // feux d'artifice : salves au début, puis rythme régulier
+  [800,1100,1500,1800,2300,2700].forEach(t=>VFX.timers.push(setTimeout(()=>{if(VFX.on)launchRocket()},t)));
+  VFX.timers.push(setTimeout(()=>{ if(!VFX.on)return; spawnConfetti(calm?30:140);
+    VFX.timers.push(setInterval(()=>{ if(!VFX.on)return; launchRocket(); if(Math.random()<.5)launchRocket(); spawnConfetti(calm?3:12) },calm?1800:900)); },2800));
+  VFX.timers.push(setTimeout(()=>{ if(VFX.on){ spawnConfetti(calm?20:120) } },1300));
+  window.addEventListener('resize',()=>{if($('fx')&&VFX.on){fxResize($('fx'));fxResize($('fx2'))}});
+  fxLoop();
 }
 </script>
 </body>
