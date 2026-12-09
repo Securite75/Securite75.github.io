@@ -60,7 +60,7 @@ button.sel{background:var(--acc);color:#001018;border-color:var(--acc);font-weig
 .cell .num{position:absolute;top:5px;left:6px;font-weight:800;font-size:clamp(9px,2.3vw,14px);background:rgba(0,0,0,.45);border-radius:8px;padding:1px 6px;z-index:2}
 .cell .ic{font-size:clamp(18px,5vw,34px);filter:drop-shadow(0 2px 3px #0009);opacity:.9}
 .cell small{font-size:clamp(6px,1.55vw,10px);letter-spacing:1px;font-weight:700;opacity:.92;margin-top:1px;text-shadow:0 1px 2px #0009}
-.cell.start{background:linear-gradient(150deg,#2f4a6e,#141b2b);border-color:#4cff88}
+.cell.start{border-color:#4cff88;border-width:3px}
 .cell.finish{background:linear-gradient(150deg,#fff0a8,#ff9800);color:#2a1700;border-color:#fff6c0;animation:glow 2s ease-in-out infinite}
 .cell.finish small{text-shadow:none}
 @keyframes glow{0%,100%{box-shadow:0 4px 0 rgba(0,0,0,.4),0 0 14px rgba(255,200,60,.5)}50%{box-shadow:0 4px 0 rgba(0,0,0,.4),0 0 34px rgba(255,200,60,.95)}}
@@ -127,7 +127,7 @@ button.sel{background:var(--acc);color:#001018;border-color:var(--acc);font-weig
     <div class="legend" id="legend"></div>
     <p class="note">Tout le monde part de la <b>case 1</b>. À ton tour, choisis un niveau :<br>
       <b>⭐ niveau 1 = +1 case · ⭐⭐ niveau 2 = +2 cases · ⭐⭐⭐ niveau 3 = +3 cases</b>.<br>
-      Le thème de la question est celui de la <b>case d'arrivée visée</b>. Bonne réponse (≥ 80 % de ressemblance) : tu avances. Mauvaise réponse ou temps écoulé : tu restes sur place.<br>
+      Le thème de la question est celui de la <b>case sur laquelle tu te trouves</b>. Bonne réponse (≥ 80 % de ressemblance) : tu avances. Mauvaise réponse ou temps écoulé : tu restes sur place.<br>
       <b>Le premier arrivé à la case 25 gagne !</b></p>
     <button class="primary" id="start">JOUER</button>
   </div>
@@ -186,16 +186,24 @@ const QUESTIONS = {
 };
 
 const used = new Set();
+let lastAsked = null;
 function getQuestion(theme, level){
   const all = QUESTIONS[theme.id][level];
-  const pool = all.filter((_,i)=>!used.has(theme.id+level+i));
-  if(pool.length){
-    const pick = pool[Math.floor(Math.random()*pool.length)];
-    used.add(theme.id+level+all.indexOf(pick));
-    return pick;
+  if(!all.length){
+    // Aucune question saisie pour ce thème/niveau : question de test
+    return {q:`[Question de test] ${theme.name} – niveau ${level}. Tape « test » pour valider.`, answer:'test', placeholder:true};
   }
-  // Question de test (placeholder)
-  return {q:`[Question de test] ${theme.name} – niveau ${level}. Tape « test » pour valider.`, answer:'test', placeholder:true};
+  const key = i => theme.id+level+'_'+i;
+  let idx = all.map((_,i)=>i).filter(i=>!used.has(key(i)));
+  if(!idx.length){
+    // Toutes les questions ont été posées : on remet le paquet à zéro
+    all.forEach((_,i)=>used.delete(key(i)));
+    idx = all.map((_,i)=>i);
+    if(idx.length>1) idx = idx.filter(i=>key(i)!==lastAsked); // évite de répéter celle qui vient de passer
+  }
+  const pick = idx[Math.floor(Math.random()*idx.length)];
+  used.add(key(pick)); lastAsked = key(pick);
+  return all[pick];
 }
 
 /* ============ OUTILS ============ */
@@ -266,7 +274,7 @@ function buildBoard(){
     const d=document.createElement('div');
     d.className='cell'+(n===1?' start':'')+(n===LAST?' finish':'');
     d.style.gridColumn=col+1; d.style.gridRow=row+1; d.style.setProperty('--tc',c.theme.color);
-    if(n===1) d.innerHTML=`<span class="num">1</span><span class="ic">🚩</span><small>DÉPART</small>`;
+    if(n===1) d.innerHTML=`<span class="num">1</span><span class="ic">${c.theme.icon}</span><small>DÉPART · ${c.theme.name.toUpperCase()}</small>`;
     else if(n===LAST) d.innerHTML=`<span class="num">25</span><span class="ic">🏁</span><small>ARRIVÉE</small>`;
     else d.innerHTML=`<span class="num">${n}</span><span class="ic">${c.theme.icon}</span><small>${c.theme.name.toUpperCase()}</small>`;
     g.appendChild(d); cellEls.push(d);
@@ -333,19 +341,19 @@ function hide(){modal.classList.add('hidden');clearInterval(timer);cellEls.forEa
 
 function chooseLevel(){
   if(busy)return;
-  const p=players[current];
+  const p=players[current], t=cells[p.pos-1].theme;
   const btns=[1,2,3].map(l=>{
-    const tgt=Math.min(p.pos+l,LAST), steps=tgt-p.pos, t=cells[tgt-1].theme;
+    const tgt=Math.min(p.pos+l,LAST), steps=tgt-p.pos;
     return `<button class="lv" style="--tc:${t.color}" onclick="ask(${l})" onmouseenter="peek(${tgt})" onfocus="peek(${tgt})">
       <span class="st">${'⭐'.repeat(l)}</span>
       <b>Niveau ${l}</b>
-      <span class="lb">${LABELS[l]} · +${steps} case${steps>1?'s':''}</span>
-      <span class="dest">${tgt===LAST?'🏁 Arrivée':'→ Case '+tgt}</span>
-      <span class="th">${t.icon} ${t.name}</span>
+      <span class="lb">${LABELS[l]}</span>
+      <span class="dest">+${steps} case${steps>1?'s':''} · ${tgt===LAST?'🏁 Arrivée':'case '+tgt}</span>
     </button>`}).join('');
-  show(`<div class="q" style="margin-top:0"><b style="color:${p.color}">${esc(p.name)}</b>, choisis ton niveau :</div>
+  show(`<span class="theme" style="background:${t.color}">${t.icon} ${t.name.toUpperCase()} · case ${p.pos}</span>
+    <div class="q" style="margin-top:0"><b style="color:${p.color}">${esc(p.name)}</b>, la question sera sur ta case actuelle. Choisis ta difficulté :</div>
     <div class="lvls">${btns}</div>
-    <p class="note">Plus le niveau est dur, plus tu avances… mais plus la question est difficile !</p>
+    <p class="note">Bonne réponse = tu avances de 1, 2 ou 3 cases selon le niveau.</p>
     <button style="margin-top:12px" onclick="hide()">Annuler</button>`);
 }
 function peek(tgt){
@@ -377,7 +385,7 @@ function isCorrect(input,q){
 function ask(level){
   const pi=current, p=players[pi];
   const tgt=Math.min(p.pos+level,LAST), steps=tgt-p.pos;
-  const t=cells[tgt-1].theme, q=getQuestion(t,level);
+  const t=cells[p.pos-1].theme, q=getQuestion(t,level);
   let left=TIMES[level], done=false; const total=left;
   clearInterval(timer);
   show(`<span class="theme" style="background:${t.color}">${t.icon} ${t.name.toUpperCase()} · Niveau ${level} · +${steps} case${steps>1?'s':''}</span>
