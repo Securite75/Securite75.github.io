@@ -10,7 +10,7 @@
 body{min-height:100vh;background:radial-gradient(circle at 50% -10%,#16264a 0,#0a0d14 55%,#06080d 100%);color:var(--txt);font-family:'Trebuchet MS','Segoe UI',Arial,sans-serif;display:flex;justify-content:center;padding:18px 14px 40px;position:relative;overflow-x:hidden}
 body::before{content:"";position:fixed;inset:0;background-image:linear-gradient(rgba(0,191,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(0,191,255,.045) 1px,transparent 1px);background-size:42px 42px;pointer-events:none;mask-image:radial-gradient(circle at 50% 30%,#000,transparent 75%);-webkit-mask-image:radial-gradient(circle at 50% 30%,#000,transparent 75%)}
 .app{width:100%;max-width:780px;position:relative}
-h1{text-align:center;letter-spacing:6px;font-size:clamp(24px,6vw,38px);font-weight:900;background:linear-gradient(90deg,#4dd0ff,#fff,#4dd0ff);background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 5s linear infinite;filter:drop-shadow(0 0 14px rgba(0,174,255,.55));margin:6px 0 4px}
+h1{display:none;text-align:center;letter-spacing:6px;font-size:clamp(24px,6vw,38px);font-weight:900;background:linear-gradient(90deg,#4dd0ff,#fff,#4dd0ff);background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 5s linear infinite;filter:drop-shadow(0 0 14px rgba(0,174,255,.55));margin:6px 0 4px}
 @keyframes shine{to{background-position:200% center}}
 .sub{text-align:center;color:var(--mut);font-size:12px;letter-spacing:3px;margin-bottom:18px}
 .card{background:linear-gradient(180deg,#141c2f,#0f1624);border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 10px 40px rgba(0,0,0,.45)}
@@ -32,6 +32,23 @@ button.sel{background:var(--acc);color:#001018;border-color:var(--acc);font-weig
 .nrow{display:flex;align-items:center;gap:10px}
 .nrow svg{flex:none}
 
+
+/* ===== MARQUE ===== */
+.ico{width:1em;height:1em;display:inline-block;vertical-align:-.14em;flex:none}
+.brand{display:flex;align-items:center;justify-content:center;gap:clamp(12px,3vw,22px);margin:6px 0 2px;transition:.4s}
+.logo{width:clamp(54px,12vw,80px);height:auto;filter:drop-shadow(0 4px 16px rgba(0,174,255,.5))}
+.wm{display:flex;flex-direction:column;align-items:flex-start;line-height:1}
+.w1{font-weight:900;font-size:clamp(28px,8vw,52px);letter-spacing:.17em;margin-right:-.17em;background:linear-gradient(90deg,#4dd0ff,#fff,#4dd0ff);background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 5s linear infinite;filter:drop-shadow(0 0 14px rgba(0,174,255,.55))}
+.w2{display:flex;align-items:center;gap:12px;width:100%;margin-top:8px;font-weight:700;font-size:clamp(11px,2.6vw,15px);letter-spacing:.9em;color:var(--acc)}
+.w2 b{font-weight:700;margin-right:-.9em}
+.w2 i{flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--acc));min-width:14px}
+.w2 i:last-child{background:linear-gradient(90deg,var(--acc),transparent)}
+.brand.compact{margin:0 0 2px}
+.brand.compact .logo{width:40px}
+.brand.compact .w1{font-size:clamp(18px,4.6vw,26px)}
+.brand.compact .w2{margin-top:4px;font-size:8.5px;gap:8px}
+.sub{margin-top:12px}
+
 /* ===== Scores ===== */
 .scores{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:12px}
 .pl{padding:9px 12px;border-radius:14px;border:2px solid var(--line);background:var(--panel2);font-size:13px;transition:.25s;opacity:.75}
@@ -50,23 +67,34 @@ button.sel{background:var(--acc);color:#001018;border-color:var(--acc);font-weig
 @keyframes throb{0%,100%{box-shadow:0 0 0 0 rgba(0,191,255,.5)}50%{box-shadow:0 0 0 10px rgba(0,191,255,0)}}
 
 /* ===== Plateau ===== */
-.boardwrap{background:linear-gradient(180deg,#0f1729,#0a101d);border:1px solid var(--line);border-radius:22px;padding:clamp(8px,2vw,16px);box-shadow:0 14px 50px rgba(0,0,0,.55),inset 0 0 40px rgba(0,120,255,.06)}
-.grid{position:relative;display:grid;grid-template-columns:repeat(5,1fr);gap:clamp(6px,1.4vw,12px)}
+.boardwrap{position:relative;padding:clamp(12px,2.6vw,22px);border-radius:24px;background:linear-gradient(180deg,#0f1729,#080d19);border:1px solid rgba(0,191,255,.38);box-shadow:0 30px 80px rgba(0,0,0,.65),inset 0 0 0 6px #080d19,inset 0 0 0 7px rgba(0,191,255,.2),inset 0 0 80px rgba(0,120,255,.07)}
+.grid{position:relative;display:grid;grid-template-columns:repeat(5,1fr);gap:clamp(6px,1.4vw,11px)}
 .track{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;overflow:visible}
-.cell{position:relative;aspect-ratio:1;border-radius:clamp(10px,2vw,16px);border:2px solid rgba(255,255,255,.25);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;overflow:hidden;z-index:1;
-  background:linear-gradient(150deg,rgba(255,255,255,.24),rgba(0,0,0,.32)),var(--tc);
-  box-shadow:0 4px 0 rgba(0,0,0,.4),inset 0 0 20px rgba(255,255,255,.08)}
-.cell::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 25% 15%,rgba(255,255,255,.28),transparent 55%);pointer-events:none}
-.cell .num{position:absolute;top:5px;left:6px;font-weight:800;font-size:clamp(9px,2.3vw,14px);background:rgba(0,0,0,.45);border-radius:8px;padding:1px 6px;z-index:2}
-.cell .ic{font-size:clamp(18px,5vw,34px);filter:drop-shadow(0 2px 3px #0009);opacity:.9}
-.cell small{font-size:clamp(6px,1.55vw,10px);letter-spacing:1px;font-weight:700;opacity:.92;margin-top:1px;text-shadow:0 1px 2px #0009}
-.cell.start{border-color:#4cff88;border-width:3px}
-.cell.finish{background:linear-gradient(150deg,#fff0a8,#ff9800);color:#2a1700;border-color:#fff6c0;animation:glow 2s ease-in-out infinite}
-.cell.finish small{text-shadow:none}
-@keyframes glow{0%,100%{box-shadow:0 4px 0 rgba(0,0,0,.4),0 0 14px rgba(255,200,60,.5)}50%{box-shadow:0 4px 0 rgba(0,0,0,.4),0 0 34px rgba(255,200,60,.95)}}
+.cell{position:relative;aspect-ratio:1;border-radius:clamp(9px,1.8vw,14px);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;overflow:hidden;z-index:1;padding:0;font-family:inherit;
+  background:linear-gradient(155deg,color-mix(in srgb,var(--tc) 92%,#fff),color-mix(in srgb,var(--tc) 55%,#000));
+  box-shadow:0 5px 14px rgba(0,0,0,.5),inset 0 0 0 1px rgba(255,255,255,.22),inset 0 1px 0 rgba(255,255,255,.4)}
+.cell::before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,rgba(255,255,255,.22) 0%,rgba(255,255,255,0) 42%),radial-gradient(circle at 80% 100%,rgba(0,0,0,.35),transparent 60%);pointer-events:none}
+.cell::after{content:"";position:absolute;inset:3px;border-radius:inherit;border:1px solid rgba(255,255,255,.12);pointer-events:none}
+.cell .num{position:absolute;top:6px;left:8px;font-weight:800;font-size:clamp(10px,2.5vw,15px);color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.6);z-index:2}
+.cell .ico.big{font-size:clamp(22px,5.6vw,40px);filter:drop-shadow(0 3px 4px rgba(0,0,0,.45));margin-top:clamp(2px,1vw,8px)}
+.cell small{font-size:clamp(5.5px,1.45vw,9.5px);letter-spacing:.18em;font-weight:700;opacity:.92;margin-top:clamp(2px,.7vw,6px);text-transform:uppercase;text-shadow:0 1px 2px rgba(0,0,0,.5)}
+.cell.start{box-shadow:0 5px 14px rgba(0,0,0,.5),0 0 0 2px #4cff88,0 0 22px rgba(76,255,136,.35)}
+.cell .badge{position:absolute;bottom:0;left:0;right:0;text-align:center;padding:2px 0;font-size:clamp(5px,1.35vw,8.5px);letter-spacing:.28em;font-weight:800;background:linear-gradient(90deg,#1faa5a,#4cff88);color:#04210f;z-index:2}
+.cell.finish{background:linear-gradient(155deg,#fff2b8,#ffb62e 55%,#e07b00);color:#2b1b02;box-shadow:0 5px 14px rgba(0,0,0,.5),0 0 0 1px #fff3c4,0 0 30px rgba(255,200,60,.55);animation:glow 2.4s ease-in-out infinite}
+.cell.finish .num{color:#2b1b02;text-shadow:none}
+.cell.finish small{text-shadow:none;opacity:1}
+.cell.finish::before{background:linear-gradient(115deg,rgba(255,255,255,.65) 0%,rgba(255,255,255,0) 45%)}
+.cell.finish::after{border-color:rgba(60,35,0,.25)}
+@keyframes glow{0%,100%{box-shadow:0 5px 14px rgba(0,0,0,.5),0 0 0 1px #fff3c4,0 0 16px rgba(255,200,60,.35)}50%{box-shadow:0 5px 14px rgba(0,0,0,.5),0 0 0 1px #fff3c4,0 0 40px rgba(255,200,60,.9)}}
 .cell.land{animation:land .5s ease-out}
-@keyframes land{0%{transform:scale(1)}35%{transform:scale(1.1);filter:brightness(1.5)}100%{transform:scale(1)}}
-.cell.target{outline:3px dashed #fff;outline-offset:2px}
+@keyframes land{0%{transform:scale(1)}35%{transform:scale(1.09);filter:brightness(1.4)}100%{transform:scale(1)}}
+.cell.target{box-shadow:0 5px 14px rgba(0,0,0,.5),0 0 0 3px #fff,0 0 26px rgba(255,255,255,.6)}
+.tag .ico{font-size:14px;margin-right:-2px}
+.theme .ico{font-size:15px;margin-right:4px}
+.fb{display:flex;gap:10px;align-items:flex-start}
+.fb .ico{font-size:22px;margin-top:1px}
+.fb .sub{display:block;margin-top:4px;font-weight:400;color:var(--txt);font-size:14px}
+.vmute{position:fixed;top:calc(7vh + 10px);right:14px;z-index:5;width:40px;height:40px;display:grid;place-items:center;font-size:18px;border-radius:50%;background:rgba(0,0,0,.55);border:1px solid #fff3;padding:0}
 
 /* ===== Pions ===== */
 .pawns{position:absolute;inset:0;z-index:6;pointer-events:none}
@@ -91,21 +119,24 @@ button.sel{background:var(--acc);color:#001018;border-color:var(--acc);font-weig
 .modal{position:fixed;inset:0;background:rgba(2,5,12,.72);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;padding:16px;z-index:50}
 .box{background:linear-gradient(180deg,#151e33,#0f1624);border-radius:20px;border:2px solid var(--line);padding:22px;width:100%;max-width:560px;animation:pop .25s ease-out;max-height:92vh;overflow:auto;box-shadow:0 20px 60px rgba(0,0,0,.6)}
 @keyframes pop{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:scale(1)}}
-.theme{display:inline-block;padding:5px 14px;border-radius:20px;font-weight:800;font-size:13px;letter-spacing:1px;margin-bottom:12px;border:1px solid #fff6}
+.theme{display:inline-flex;align-items:center;padding:5px 14px;border-radius:20px;font-weight:800;font-size:13px;letter-spacing:1px;margin-bottom:12px;border:1px solid #fff6}
 .q{font-size:18px;line-height:1.45;margin:6px 0 14px}
 .bar{height:8px;background:#060a12;border-radius:6px;overflow:hidden;margin-bottom:14px}
 .bar i{display:block;height:100%;background:linear-gradient(90deg,#00bfff,#4cff88);width:100%;transition:width 1s linear,background .3s}
 .bar i.low{background:linear-gradient(90deg,#ff5252,#ff9800)}
 .fb{margin-top:12px;font-weight:700;line-height:1.5}
-.lvls{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:6px}
-.lv{display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;padding:12px 6px;border:2px solid var(--tc);background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(0,0,0,.2)),#0e1525}
-.lv:hover{box-shadow:0 0 18px var(--tc);border-color:var(--tc)}
-.lv .st{font-size:12px;letter-spacing:1px}
-.lv b{font-size:15px}
-.lv .lb{font-size:11px;color:var(--mut)}
-.lv .dest{font-size:13px;font-weight:800;color:var(--gold)}
-.lv .th{font-size:11px;padding:3px 8px;border-radius:12px;background:var(--tc);border:1px solid #fff5;font-weight:700}
-@media(max-width:520px){.lvls{grid-template-columns:1fr}.lv{flex-direction:row;flex-wrap:wrap;justify-content:center}}
+.lvls{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:6px}
+.lv{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;padding:20px 8px 16px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(0,0,0,.2)),#0e1525;overflow:hidden}
+.lv::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:var(--tc)}
+.lv:hover{transform:translateY(-3px);border-color:var(--acc);box-shadow:0 14px 34px -12px rgba(0,191,255,.55)}
+.lv .big{font-weight:900;font-size:42px;line-height:1;background:linear-gradient(180deg,#fff,#4dd0ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lv .pips{display:flex;gap:5px}
+.lv .pips i{width:7px;height:7px;border-radius:50%;border:1px solid var(--acc);background:transparent}
+.lv .pips i.on{background:var(--acc)}
+.lv .lb{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
+.lv .dest{font-size:13px;font-weight:800;color:var(--gold);margin-top:4px}
+.lv .dest small{display:block;font-weight:400;color:var(--mut);font-size:11px;margin-top:2px}
+@media(max-width:520px){.lvls{grid-template-columns:1fr}.lv{flex-direction:row;justify-content:space-between;padding:14px 18px;text-align:left}.lv .big{font-size:32px}.lv .dest{margin:0;text-align:right}}
 
 /* ===== Confettis ===== */
 .confetti{position:fixed;top:-20px;width:10px;height:16px;z-index:100;pointer-events:none;animation:fall linear forwards}
@@ -127,6 +158,7 @@ button.sel{background:var(--acc);color:#001018;border-color:var(--acc);font-weig
 @keyframes barsb{from{transform:translateY(100%)}to{transform:translateY(0)}}
 .vwrap{position:relative;z-index:2;min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:9vh 16px 11vh}
 .vtrophy{position:relative;font-size:clamp(70px,16vw,128px);line-height:1;animation:drop 1.1s cubic-bezier(.3,1.5,.5,1) .7s both,tpulse 2.4s ease-in-out 2s infinite;filter:drop-shadow(0 0 28px rgba(255,200,60,.9)) drop-shadow(0 12px 14px rgba(0,0,0,.6))}
+.vtrophy svg{width:clamp(84px,18vw,140px);height:auto;display:block}
 .vtrophy::before{content:"";position:absolute;left:50%;top:50%;width:150%;height:150%;transform:translate(-50%,-50%);background:radial-gradient(circle,rgba(255,220,120,.55),transparent 65%);z-index:-1;animation:tpulse 2.4s ease-in-out infinite}
 @keyframes drop{0%{opacity:0;transform:translateY(-70vh) scale(.5) rotate(-25deg)}60%{opacity:1}100%{opacity:1;transform:none}}
 @keyframes tpulse{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
@@ -145,7 +177,7 @@ button.sel{background:var(--acc);color:#001018;border-color:var(--acc);font-weig
 .pp .pname{font-size:.8em;max-width:8em}
 .pp.w{--fs:19px}
 .pp.w .bob{animation:bob 1s ease-in-out infinite}
-.pp.w::before{content:"👑";font-size:1.6em;margin-bottom:-.2em;animation:crown 2.4s ease-in-out infinite;filter:drop-shadow(0 0 10px gold)}
+.pp .crown{width:2.2em;height:auto;margin-bottom:.45em;filter:drop-shadow(0 0 10px rgba(243,200,90,.9));animation:crown 2.4s ease-in-out infinite}
 @keyframes crown{0%,100%{transform:translateY(0) rotate(-6deg)}50%{transform:translateY(-6px) rotate(6deg)}}
 @keyframes ppin{from{opacity:0;transform:translateY(-120px) scale(.5)}to{opacity:1;transform:none}}
 .blk{width:clamp(74px,21vw,128px);height:calc(var(--h)*1px);border-radius:10px 10px 0 0;display:flex;align-items:flex-start;justify-content:center;padding-top:8px;font-size:clamp(22px,6vw,34px);font-weight:900;color:rgba(0,0,0,.55);transform-origin:bottom;animation:rise .8s cubic-bezier(.2,1,.3,1) calc(2.9s + var(--d)) both;box-shadow:inset 0 3px 0 rgba(255,255,255,.55),0 10px 30px rgba(0,0,0,.5)}
@@ -164,9 +196,21 @@ button.sel{background:var(--acc);color:#001018;border-color:var(--acc);font-weig
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <linearGradient id="bl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9f6ff"/><stop offset=".45" stop-color="#4dd0ff"/><stop offset="1" stop-color="#0a7bff"/></linearGradient>
+  <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff6d6"/><stop offset=".35" stop-color="#f3dca0"/><stop offset=".6" stop-color="#d6b46a"/><stop offset=".85" stop-color="#9a762f"/><stop offset="1" stop-color="#e9cf8a"/></linearGradient>
+</defs></svg>
 <div class="app">
-  <h1>SECURITY QUIZ</h1>
-  <div class="sub">COURS VERS LA CASE 25</div>
+  <div class="brand" id="brand">
+    <svg class="logo" viewBox="0 0 64 72" aria-hidden="true">
+      <path d="M32 2.5 58.5 11.5v22.5C58.5 50.5 46.5 62.5 32 69.5 17.5 62.5 5.5 50.5 5.5 34V11.5z" fill="#0a1224" stroke="url(#bl)" stroke-width="2.6"/>
+      <path d="M32 8 53 15.2v18.6c0 13.2-9.4 23-21 29-11.6-6-21-15.8-21-29V15.2z" fill="none" stroke="url(#bl)" stroke-width=".9" opacity=".55"/>
+      <path d="M32 14.5l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z" fill="url(#bl)"/>
+      <path d="M19 36.5l13 8.5 13-8.5M19 45l13 8.5L45 45" fill="none" stroke="url(#bl)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    <div class="wm"><span class="w1">SECURITY</span><span class="w2"><i></i><b>QUIZ</b><i></i></span></div>
+  </div>
+  <div class="sub" id="subt">COURS VERS LA CASE 25</div>
 
   <!-- ACCUEIL -->
   <div id="setup" class="card">
@@ -175,7 +219,7 @@ button.sel{background:var(--acc);color:#001018;border-color:var(--acc);font-weig
     <div id="names"></div>
     <div class="legend" id="legend"></div>
     <p class="note">Tout le monde part de la <b>case 1</b>. À ton tour, choisis un niveau :<br>
-      <b>⭐ niveau 1 = +1 case · ⭐⭐ niveau 2 = +2 cases · ⭐⭐⭐ niveau 3 = +3 cases</b>.<br>
+      <b>Niveau 1 = +1 case · Niveau 2 = +2 cases · Niveau 3 = +3 cases</b>.<br>
       Le thème de la question est celui de la <b>case sur laquelle tu te trouves</b>. Bonne réponse (≥ 80 % de ressemblance) : tu avances. Mauvaise réponse ou temps écoulé : tu restes sur place.<br>
       <b>Le premier arrivé à la case 25 gagne !</b></p>
     <button class="primary" id="start">JOUER</button>
@@ -194,13 +238,32 @@ button.sel{background:var(--acc);color:#001018;border-color:var(--acc);font-weig
 <div id="modal" class="modal hidden"><div class="box" id="box"></div></div>
 
 <script>
+/* ============ ICÔNES (SVG, aucun emoji) ============ */
+const ICONS = {
+  pompier: '<path d="M12 2.5c.7 3.2-1.3 4.7-2.8 6.6C7.8 10.8 7 12.3 7 14.3a5 5 0 0 0 10 0c0-2.2-1-3.6-2.1-5-.3 1.4-1 2.2-1.9 2.5.6-3-.2-6.6-1-9.3z"/><path d="M12 19.2c-1.5 0-2.6-1.1-2.6-2.6 0-1.4.9-2.1 1.7-3 .3.9.8 1.4 1.4 1.6.5-.5.8-1.1.9-1.9.7.8 1.2 1.7 1.2 3.2 0 1.5-1.2 2.7-2.6 2.7z"/>',
+  police:  '<circle cx="12" cy="12" r="9.5"/><path transform="translate(4.6 4.4) scale(.62)" d="M12 2.5l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 16.5l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>',
+  armee:   '<path d="M3.5 15.2C3.5 9 7.3 5 12 5s8.5 4 8.5 10.2z"/><path d="M2.2 15.2h19.6c0 1.6-1 2.6-2.6 2.6H4.8c-1.6 0-2.6-1-2.6-2.6zM12 8.2l.9 1.8 2 .3-1.5 1.4.4 2-1.8-1-1.8 1 .4-2L9.1 10.3l2-.3z"/>',
+  gendarm: '<circle cx="12" cy="14.5" r="6.3"/><path d="M5.7 14.5h12.6M12 8.2v12.6M9.6 5.6h4.8V8H9.6z"/><path d="M12 5.4c-1.9-1-1.9-3.1 0-4.2 1.9 1.1 1.9 3.2 0 4.2z"/>',
+  prive:   '<rect x="5" y="10.5" width="14" height="10" rx="2.2"/><path d="M8 10.5V7.6a4 4 0 0 1 8 0v2.9M12 14.6a1.4 1.4 0 1 0 .01 0M12 16v2.2"/>',
+  depart:  '<path d="M6 21.5V3M6 4h11.5l-2.7 4.2 2.7 4.3H6"/>',
+  arrivee: '<path d="M7.5 3.8h9v5.4a4.5 4.5 0 0 1-9 0zM7.5 6H4.3a3.2 3.2 0 0 0 3.4 4.3M16.5 6h3.2a3.2 3.2 0 0 1-3.4 4.3M12 13.8v3.4M9.4 17.2h5.2v3.3H9.4zM8 20.5h8"/>',
+  ok:      '<circle cx="12" cy="12" r="9.5"/><path d="M7.5 12.4l3.1 3.1 6-6.4"/>',
+  ko:      '<circle cx="12" cy="12" r="9.5"/><path d="M8.6 8.6l6.8 6.8M15.4 8.6l-6.8 6.8"/>',
+  time:    '<circle cx="12" cy="13" r="8"/><path d="M12 8.6V13l3 2M9.5 2.8h5"/>',
+  sndOn:   '<path d="M4 9.5v5h3.8l5 4V5.5l-5 4z"/><path d="M16.2 9.2a4 4 0 0 1 0 5.6M18.8 6.6a7.6 7.6 0 0 1 0 10.8"/>',
+  sndOff:  '<path d="M4 9.5v5h3.8l5 4V5.5l-5 4z"/><path d="M16.5 9.5l5 5M21.5 9.5l-5 5"/>'
+};
+function ico(k,cls){return `<svg class="ico ${cls||''}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[k]}</svg>`}
+const TROPHY_SVG=`<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M16 14H8c0 10 4 15.5 12 18M48 14h8c0 10-4 15.5-12 18" fill="none" stroke="url(#gold)" stroke-width="3.2" stroke-linecap="round"/><path d="M15 6h34v15c0 11-7.5 19-17 19S15 32 15 21z" fill="url(#gold)"/><path d="M20 9.5h4.5V21c0 6.5 2.2 10.4 5.7 13.4C23.6 32.4 20 27 20 20z" fill="#fff" opacity=".4"/><path d="M32 13.2l2.3 4.8 5.2.7-3.8 3.7.9 5.2-4.6-2.5-4.6 2.5.9-5.2-3.8-3.7 5.2-.7z" fill="#7a5a14" opacity=".55"/><path d="M28 39.5h8V48h-8z" fill="url(#gold)"/><path d="M22 47.5h20v4.5H22z" fill="url(#gold)"/><path d="M17 52h30v6.5H17z" fill="url(#gold)"/><path d="M17 52h30" stroke="#fff" stroke-opacity=".5" stroke-width="1"/></svg>`;
+const CROWN_SVG=`<svg class="crown" viewBox="0 0 48 32" aria-hidden="true"><path d="M3 27 1 7l12 10L24 2l11 15L47 7l-2 20z" fill="url(#gold)"/><path d="M3 27.5h42v4H3z" fill="url(#gold)"/><circle cx="24" cy="12" r="2" fill="#7a5a14" opacity=".6"/></svg>`;
+
 /* ============ THÈMES ============ */
 const THEMES = [
-  {id:'pompier', name:'Pompiers',          color:'#e53935', icon:'🚒'},
-  {id:'police',  name:'Police',            color:'#1a3a8f', icon:'👮'},
-  {id:'armee',   name:'Armée',             color:'#2e7d32', icon:'🪖'},
-  {id:'gendarm', name:'Gendarmerie',       color:'#4fc3f7', icon:'🛡️'},
-  {id:'prive',   name:'Sécurité privée',   color:'#37474f', icon:'🕶️'},
+  {id:'pompier', name:'Pompiers',          color:'#e53935'},
+  {id:'police',  name:'Police',            color:'#1a3a8f'},
+  {id:'armee',   name:'Armée',             color:'#2e7d32'},
+  {id:'gendarm', name:'Gendarmerie',       color:'#4fc3f7'},
+  {id:'prive',   name:'Sécurité privée',   color:'#37474f'},
 ];
 const PCOLORS = ['#ffd54f','#f48fb1','#ffab40','#b39ddb'];
 const TIMES = {1:45, 2:40, 3:30};
@@ -326,7 +389,7 @@ function pawnSVG(){
 let players=[], current=0, nb=1, cells=[], cellEls=[], centers=[], pawnEls=[], timer=null, busy=false;
 
 /* ============ ACCUEIL ============ */
-function legendHTML(){return THEMES.map(t=>`<span class="tag"><span class="dot" style="background:${t.color}"></span>${t.icon} ${t.name}</span>`).join('')}
+function legendHTML(){return THEMES.map(t=>`<span class="tag"><span class="dot" style="background:${t.color}"></span>${ico(t.id)} ${t.name}</span>`).join('')}
 $('legend').innerHTML = legendHTML();
 $('legend2').innerHTML = legendHTML();
 function renderNames(){
@@ -365,6 +428,7 @@ document.getElementById('start').onclick=()=>{
   }));
   cells=makeCells(); current=0; busy=false;
   $('setup').classList.add('hidden');
+  $('brand').classList.add('compact'); $('subt').classList.add('hidden');
   $('game').classList.remove('hidden');
   buildBoard(); layout(); renderScores(); renderTurn();
 };
@@ -376,9 +440,9 @@ function buildBoard(){
     const d=document.createElement('div');
     d.className='cell'+(n===1?' start':'')+(n===LAST?' finish':'');
     d.style.gridColumn=col+1; d.style.gridRow=row+1; d.style.setProperty('--tc',c.theme.color);
-    if(n===1) d.innerHTML=`<span class="num">1</span><span class="ic">${c.theme.icon}</span><small>DÉPART · ${c.theme.name.toUpperCase()}</small>`;
-    else if(n===LAST) d.innerHTML=`<span class="num">25</span><span class="ic">🏁</span><small>ARRIVÉE</small>`;
-    else d.innerHTML=`<span class="num">${n}</span><span class="ic">${c.theme.icon}</span><small>${c.theme.name.toUpperCase()}</small>`;
+    if(n===LAST) d.innerHTML=`<span class="num">25</span>${ico('arrivee','big')}<small>Arrivée</small>`;
+    else if(n===1) d.innerHTML=`<span class="num">1</span>${ico(c.theme.id,'big')}<small>${c.theme.name}</small><span class="badge">DÉPART</span>`;
+    else d.innerHTML=`<span class="num">${n}</span>${ico(c.theme.id,'big')}<small>${c.theme.name}</small>`;
     g.appendChild(d); cellEls.push(d);
   });
   const layer=document.createElement('div'); layer.className='pawns'; layer.id='pawns'; g.appendChild(layer);
@@ -421,13 +485,13 @@ function renderScores(){
     `<div class="pl ${i===current?'on':''}" style="--c:${p.color}">
       <div class="top"><span style="width:18px;height:25px;display:inline-block;--c:${p.color}">${pawnSVG().replace('<svg','<svg style="width:18px;height:25px"')}</span><b>${esc(p.name)}</b></div>
       <div class="prog"><i style="width:${(p.pos-1)/(LAST-1)*100}%"></i></div>
-      <div class="meta"><span>Case ${p.pos}/${LAST}</span><span>✔ ${p.good}</span></div>
+      <div class="meta"><span>Case ${p.pos}/${LAST}</span><span>${p.good} réussie${p.good>1?'s':''}</span></div>
     </div>`).join('');
 }
 function renderTurn(){
   const p=players[current];
   $('turn').style.setProperty('--c',p.color);
-  $('turn').innerHTML=`<div class="who">🎯 Au tour de <b>${esc(p.name)}</b> · case ${p.pos}</div>
+  $('turn').innerHTML=`<div class="who">Au tour de <b>${esc(p.name)}</b> · case ${p.pos}</div>
     <button id="goBtn">CHOISIR MA DIFFICULTÉ</button>`;
   $('goBtn').onclick=chooseLevel;
 }
@@ -447,12 +511,12 @@ function chooseLevel(){
   const btns=[1,2,3].map(l=>{
     const tgt=Math.min(p.pos+l,LAST), steps=tgt-p.pos;
     return `<button class="lv" style="--tc:${t.color}" onclick="ask(${l})" onmouseenter="peek(${tgt})" onfocus="peek(${tgt})">
-      <span class="st">${'⭐'.repeat(l)}</span>
-      <b>Niveau ${l}</b>
+      <span class="big">${l}</span>
+      <span class="pips">${[1,2,3].map(i=>`<i class="${i<=l?'on':''}"></i>`).join('')}</span>
       <span class="lb">${LABELS[l]}</span>
-      <span class="dest">+${steps} case${steps>1?'s':''} · ${tgt===LAST?'🏁 Arrivée':'case '+tgt}</span>
+      <span class="dest">+${steps} case${steps>1?'s':''}<small>${tgt===LAST?'Arrivée':'Case '+tgt}</small></span>
     </button>`}).join('');
-  show(`<span class="theme" style="background:${t.color}">${t.icon} ${t.name.toUpperCase()} · case ${p.pos}</span>
+  show(`<span class="theme" style="background:${t.color}">${ico(t.id)} ${t.name.toUpperCase()} · case ${p.pos}</span>
     <div class="q" style="margin-top:0"><b style="color:${p.color}">${esc(p.name)}</b>, la question sera sur ta case actuelle. Choisis ta difficulté :</div>
     <div class="lvls">${btns}</div>
     <p class="note">Bonne réponse = tu avances de 1, 2 ou 3 cases selon le niveau.</p>
@@ -490,12 +554,12 @@ function ask(level){
   const t=cells[p.pos-1].theme, q=getQuestion(t,level);
   let left=TIMES[level], done=false; const total=left;
   clearInterval(timer);
-  show(`<span class="theme" style="background:${t.color}">${t.icon} ${t.name.toUpperCase()} · Niveau ${level} · +${steps} case${steps>1?'s':''}</span>
+  show(`<span class="theme" style="background:${t.color}">${ico(t.id)} ${t.name.toUpperCase()} · Niveau ${level} · +${steps} case${steps>1?'s':''}</span>
     <div class="bar"><i id="tb"></i></div>
     <div class="q">${esc(q.q)}</div>
     <div id="af"><input type="text" id="ans" autocomplete="off" placeholder="Tape ta réponse ici…">
     <button class="primary" id="vb" type="button" style="margin-top:8px">VALIDER</button></div>
-    <div class="fb" id="fb"></div>`);
+    <div id="fb"></div>`);
   const inp=$('ans'); inp.focus();
   const finish=(text)=>{
     if(done)return; done=true; clearInterval(timer);
@@ -505,9 +569,8 @@ function ask(level){
     const nx=document.createElement('button'); nx.className='primary';
     if(ok){
       p.good++;
-      fb.style.color='#4cff88';
-      fb.textContent=tgt===LAST?`✅ Bonne réponse ! Tu fonces vers l'arrivée !`:`✅ Bonne réponse ! Tu avances de ${steps} case${steps>1?'s':''}.`;
-      nx.textContent='AVANCER 🚀';
+      fb.innerHTML=`<div class="fb" style="color:#4cff88">${ico('ok')}<div>Bonne réponse<span class="sub">${tgt===LAST?"Tu fonces vers l'arrivée.":`Tu avances de ${steps} case${steps>1?'s':''}.`}</span></div></div>`;
+      nx.textContent='AVANCER';
       nx.onclick=async()=>{
         nx.disabled=true; hide(); busy=true;
         await movePlayer(pi,tgt);
@@ -516,8 +579,7 @@ function ask(level){
         nextTurn();
       };
     }else{
-      fb.style.color='#ff6b6b';
-      fb.innerHTML=`${text===null?'⏱️ Temps écoulé !':'❌ Raté.'} Tu restes sur la case ${p.pos}.<br><span style="color:var(--txt);font-weight:400">Réponse attendue : ${esc(String(q.answer))}</span>`;
+      fb.innerHTML=`<div class="fb" style="color:#ff6b6b">${ico(text===null?'time':'ko')}<div>${text===null?'Temps écoulé':'Mauvaise réponse'}<span class="sub">Tu restes sur la case ${p.pos}. Réponse attendue : <b>${esc(String(q.answer))}</b></span></div></div>`;
       nx.textContent='CONTINUER';
       nx.onclick=()=>{
         hide();
@@ -635,7 +697,7 @@ function stopVictory(){
   VFX.parts=[];VFX.rockets=[];VFX.confetti=[];
   $('victory').classList.add('hidden'); $('victory').innerHTML='';
 }
-function toggleMute(){VFX.mute=!VFX.mute; $('vm').textContent=VFX.mute?'🔇':'🔊'}
+function toggleMute(){VFX.mute=!VFX.mute; $('vm').innerHTML=ico(VFX.mute?'sndOff':'sndOn')}
 function win(pi){
   const w=players[pi];
   const ranking=[...players].sort((a,b)=>(b.pos-a.pos)||(b.good-a.good));
@@ -646,14 +708,14 @@ function win(pi){
   const cols=order.map(p=>{
     const r=ranking.indexOf(p), win=r===0;
     return `<div class="pcol">
-      <div class="pp ${win?'w':''}" style="--c:${p.color};--d:${win?'1.1s':(r===1?'.6s':'.3s')}"><div class="bob"><div class="pname">${esc(p.name)}</div>${pawnSVG()}</div></div>
+      <div class="pp ${win?'w':''}" style="--c:${p.color};--d:${win?'1.1s':(r===1?'.6s':'.3s')}">${win?CROWN_SVG:''}<div class="bob"><div class="pname">${esc(p.name)}</div>${pawnSVG()}</div></div>
       <div class="blk r${r+1}" style="--h:${heights[r]};--d:${win?'.5s':(r===1?'.25s':'0s')}">${r+1}<small>CASE ${p.pos}</small></div>
     </div>`}).join('');
   const v=$('victory');
   v.innerHTML=`<div class="rays"></div><canvas id="fx"></canvas><canvas id="fx2"></canvas><div class="vig"></div><div class="bar-t"></div><div class="bar-b"></div>
-    <button class="vmute" id="vm" onclick="toggleMute()" title="Son">${VFX.mute?'🔇':'🔊'}</button>
+    <button class="vmute" id="vm" onclick="toggleMute()" title="Son" aria-label="Son">${ico(VFX.mute?'sndOff':'sndOn')}</button>
     <div class="vwrap">
-      <div class="vtrophy">🏆</div>
+      <div class="vtrophy">${TROPHY_SVG}</div>
       <div class="vtag">VAINQUEUR</div>
       <div class="vname" style="--c:${w.color}">${letters}</div>
       <div class="vsub">Premier arrivé à la case 25 · ${w.good} bonne${w.good>1?'s':''} réponse${w.good>1?'s':''}</div>
